@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sonia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@0.11.0/dist/js-confetti.browser.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: pageFadeIn 1s ease-in-out;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="%23ff0000" stroke-width="2" opacity="0.2"><path d="M50 80 C30 60, 20 40, 50 20 C80 40, 70 60, 50 80"/></svg>'), #000;
+            background-size: cover, 35px 35px, auto;
+            background-position: center;
+            min-height: 280px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.7);
+            padding-top: 30px;
+        }
+
+        .hero-content {
+            padding: 18px;
+            max-width: 340px;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85));
+            border-radius: 12px;
+            border: 1px solid rgba(255,0,0,0.2);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            color: #ff0000;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            background-color: #ff0000;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-weight: 400;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background-color: #cc0000;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .feelings {
+            padding: 30px 15px;
+            background-color: #1a1a1a;
+            border-top: 1px solid rgba(255,0,0,0.3);
+        }
+
+        .feelings h2 {
+            text-align: center;
+            color: #ff0000;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .feelings p {
+            color: #ccc;
+            font-size: 0.8rem;
+            text-align: center;
+            max-width: 340px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .proposal {
+            padding: 30px 15px;
+            background-color: #000;
+            position: relative;
+        }
+
+        .proposal h2 {
+            text-align: center;
+            color: #ff0000;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .proposal p {
+            color: #ccc;
+            font-size: 0.8rem;
+            text-align: center;
+            max-width: 340px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .surprise-page {
+            min-height: 735px;
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="%23ff0000" stroke-width="2" opacity="0.2"><path d="M50 80 C30 60, 20 40, 50 20 C80 40, 70 60, 50 80"/></svg>'), #000;
+            background-size: cover, 35px 35px, auto;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .surprise-page h1 {
+            font-size: 1.8rem;
+            color: #ff0000;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.8);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .surprise-page p {
+            font-size: 0.9rem;
+            color: #f0f0f0;
+            max-width: 340px;
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .balloon {
+            position: fixed;
+            width: 30px;
+            height: 40px;
+            background-color: #ff0000;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 4s ease-in-out infinite;
+            z-index: 1000;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 10px;
+            background-color: #fff;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-100vh); }
+        }
+
+        footer {
+            background-color: #000;
+            padding: 15px;
+            text-align: center;
+            border-top: 2px solid #ff0000;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 0.7rem;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="page active" id="mainPage">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Sonia, Q Naraz Ho Muj Say</h1>
+                <p>Plz Maaf Kr Do, My Heart Beats for You</p>
+                <a href="#proposal" class="cta-button">My Apology</a>
+            </div>
+        </section>
+
+        <section class="feelings">
+            <h2>My Heart's Truth</h2>
+            <p>Sonia, your smile is my world, and your silence breaks my heart. I'm so sorry for any pain I've caused. You're my everything, and I can't bear to see you upset. Please forgive me.</p>
+        </section>
+
+        <section class="proposal" id="proposal">
+            <h2>Please Forgive Me</h2>
+            <p>Sonia, I promise to make things right and cherish you always. Will you forgive me and let me love you forever?</p>
+            <button class="cta-button" onclick="showSurprise()">Click for Surprise</button>
+        </section>
+
+        <footer>
+            <p>Created with all my heart for Sonia &copy; 2025</p>
+        </footer>
+    </div>
+
+    <div class="page" id="surprisePage">
+        <div class="surprise-page">
+            <h1>I Love You</h1>
+            <p>Sonia, you're my forever. Thank you for being you.</p>
+        </div>
+    </div>
+
+    <script>
+        // Fallback if JSConfetti fails to load
+        window.JSConfetti = window.JSConfetti || function() {
+            console.log('JSConfetti not loaded, skipping confetti animation.');
+        };
+
+        const jsConfetti = new JSConfetti();
+
+        function showSurprise() {
+            // Hide main page and show surprise page
+            document.getElementById('mainPage').classList.remove('active');
+            document.getElementById('surprisePage').classList.add('active');
+
+            // Trigger confetti
+            try {
+                jsConfetti.addConfetti({
+                    confettiColors: ['#ff0000', '#cc0000', '#ffffff', '#000000'],
+                    confettiRadius: 5,
+                    confettiNumber: 120,
+                });
+            } catch (e) {
+                console.log('Confetti failed to load:', e);
+            }
+
+            // Create balloons
+            for (let i = 0; i < 6; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = `${Math.random() * 320}px`;
+                balloon.style.animationDelay = `${Math.random() * 2}s`;
+                document.body.appendChild(balloon);
+
+                // Remove balloon after animation
+                setTimeout(() => {
+                    balloon.remove();
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
